@@ -20,9 +20,11 @@ npm run dev
 - GitHub Repository 생성
 - Repository name : til_vite
 - Description : Vite javaScript 프로젝트
+
 ```bash
 git init
 git add .
 git commit -m "[docs] vite 프로젝트 생성"
-
+git remote add origin 깃허브주소
+git push origin main
 ```
