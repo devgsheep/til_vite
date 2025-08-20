@@ -1,37 +1,28 @@
-import { useState } from "react";
+import { CounterProvider } from "./components/contexts/counter/context";
+import { useCounter } from "./components/contexts/counter/useCounter";
+import { useTheme } from "./components/contexts/theme/ThemeContext";
 
-import TodoList from "./components/todos/TodoList";
-import TodoWrite from "./components/todos/TodoWrite";
-import { TodoProvider } from "./components/contexts/todos/context";
+const Popup = () => {
+  const { theme, fontSize } = useTheme();
+  return <div className={`bg-${theme}-500 font-[${fontSize}px]`}>팝업창</div>;
+};
 
-function App() {
-  // js 자리
-  // 오로지 하나만 편집이 가능하도록 ID를 저장해 둠
-  const [editId, setEditId] = useState(null);
-  // 편집을 시작했다.
-  const onStartEdit = id => {
-    setEditId(id);
-  };
-  // 편집을 종료했다.
-  const onEndEdit = () => {
-    setEditId(null);
-  };
+const CounterComponent = () => {
+  const { count, add } = useCounter();
 
-  // jsx 자리
   return (
     <div>
-      <h1>할일 앱 서비스</h1>
-      <TodoProvider>
-        <div>
-          <TodoWrite onEndEdit={onEndEdit} />
-          <TodoList
-            editId={editId}
-            onStartEdit={onStartEdit}
-            onEndEdit={onEndEdit}
-          />
-        </div>
-      </TodoProvider>
+      {count}카운터지요
+      <button onClick={() => add(5)}>5 증가</button>
     </div>
+  );
+};
+
+function App() {
+  return (
+    <CounterProvider>
+      <CounterComponent />
+    </CounterProvider>
   );
 }
 
